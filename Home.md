@@ -10,6 +10,7 @@ A.I.M. OpenCode is a fork of the A.I.M. (Actual Intelligent Memory) sovereign ag
 
 ## Quick Links
 
+- [[Scaffolding]] — How to create a new aim-opencode project (0 to initialized)
 - [[Architecture]] — Fork structure, branch strategy, conflict zones
 - [[Setup-and-Installation]] — First-time setup, dependencies, configuration
 - [[OpenCode-Integration]] — Gemini → OpenCode migration: skills, plugins, agents

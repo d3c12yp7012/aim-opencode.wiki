@@ -2,6 +2,7 @@
 
 ## Getting Started
 - [[Home]]
+- [[Scaffolding]] — New project quick start
 - [[Setup-and-Installation]]
 
 ## Architecture
