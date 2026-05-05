@@ -17,3 +17,7 @@
 
 ## Reference
 - [[Transition-Roadmap]]
+
+## RAG Version History
+- [[RAG-5.1]] — Current (speaker-boundary chunking)
+- [[RAG-and-Search]] — Detailed component reference
