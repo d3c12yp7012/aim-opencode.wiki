@@ -5,9 +5,15 @@ The A.I.M. retrieval pipeline, fully migrated to LanceDB with native hybrid sear
 ## Architecture
 
 ```
-User Query
-    │
-    ▼
+                    ┌── RAG 5.1 Ingestion ──┐
+                    │ Speaker-boundary chunks │
+                    │ (500-1,500 chars)       │
+                    │ Named character text     │
+                    └───────────┬─────────────┘
+                                │
+User Query                      ▼
+    │               ┌───────────────────────┐
+    ▼               │   LanceDB fragments   │
 generate_tantivy_query()     ← Stopword removal, fuzzy stemming, parenthesis preservation
     │
     ▼
@@ -30,6 +36,17 @@ Top-K Results
 ```
 
 ## Components
+
+### Chunking & Ingestion (RAG 5.1)
+
+`build_locomo_lance.py` pattern — ingest structured data directly into LanceDB:
+
+1. Splits at **speaker boundaries** (`**Caroline**: text`, `**Melanie**: text`)
+2. Hard size limits: **500-1,500 characters** per chunk
+3. Result: 565 tightly-focused fragments for 10 conversations (35x finer than RAG 5.0's 4,000-char windows)
+4. Named characters embedded directly in chunk text (not "Speaker_1"/"Speaker_2")
+
+This is the single biggest lever in retrieval precision. A 600-char chunk about Melanie's pottery class has a tightly focused embedding vector — "cup with a dog face" ranks #1 instead of #10.
 
 ### LanceDB VectorBackend (`lance_backend.py`)
 
